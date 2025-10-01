@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Distance Converter</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body class="bg-secondary">
+  <nav class="navbar navbar-dark bg-warning mb-4">
+    <div class="container-fluid">
+      <span class="navbar-brand text-dark mb-0 h1">
+        Distance Converter
+      </span>
+    </div>  
+  </nav>
+
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-6">
+        <!-- card for distance -->
+        <div class="card shadow mb-4">
+          <div class="card-header bg-warning text-dark">
+            Distance Converter
+          </div>
+          <div class="card-body">
+            <label for="tempInput" class="form-label">Enter Value:</label> 
+            <input type="number" class="form-control mb-3" id="tempInput" placeholder="Enter distance">
+
+            <label class="form-label">Convert:</label>
+            <select id="tempSelect" class="form-select mb-3">
+              <option value="kmToMiles">Kilometers → Miles</option>
+              <option value="milesToKm">Miles → Kilometers</option>
+            </select>
+
+            <button class="btn btn-warning" id="convertBtn">Convert</button>
+            <div class="alert alert-warning text-center d-none mt-3" id="tempResult"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    document.getElementById("convertBtn").addEventListener("click", function() {
+      let value = document.getElementById("tempInput").value;
+      let conversionType = document.getElementById("tempSelect").value;
+      let resultBox = document.getElementById("tempResult");
+
+      if (value === "" || isNaN(value)) {
+        resultBox.textContent = "⚠️ Please enter a valid number.";
+        resultBox.classList.remove("d-none");
+        return;
+      }
+
+      let result;
+      if (conversionType === "kmToMiles") {
+        result = (value * 0.621371).toFixed(2) + " Miles";
+      } else if (conversionType === "milesToKm") {
+        result = (value / 0.621371).toFixed(2) + " Kilometers";
+      }
+
+      resultBox.textContent = "✅ Result: " + result;
+      resultBox.classList.remove("d-none");
+    });
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>
